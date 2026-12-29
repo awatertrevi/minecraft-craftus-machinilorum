@@ -137,7 +137,7 @@ public class ContainerStoneCutter extends Container
     }
 
 	
-	// Allows shift clicking from the players inventory into the other slots.
+	// Allows shift clicking, slot 0 is the result, 1 - 25 the grid, 26 - 52 the inventory and 53 - 61 the hotbar.
 	
 	public ItemStack transferStackInSlot(EntityPlayer player, int par1) 
 	{
@@ -151,7 +151,7 @@ public class ContainerStoneCutter extends Container
 
             if(par1 == 0)
             {
-                if(!mergeItemStack(var3, 10, 46, true))
+                if(!mergeItemStack(var3, 26, 62, true))
                 {
                     return null;
                 }
@@ -159,23 +159,23 @@ public class ContainerStoneCutter extends Container
                 var2.onSlotChange(var3, var1);
             }
             
-            else if(par1 >= 10 && par1 < 37)
+            else if(par1 >= 26 && par1 < 53)
             {
-                if(!mergeItemStack(var3, 37, 46, false))
+                if(!mergeItemStack(var3, 53, 62, false))
                 {
                     return null;
                 }
             }
             
-            else if(par1 >= 37 && par1 < 46)
+            else if(par1 >= 53 && par1 < 62)
             {
-                if(!mergeItemStack(var3, 10, 37, false))
+                if(!mergeItemStack(var3, 26, 53, false))
                 {
                     return null;
                 }
             }
             
-            else if(!mergeItemStack(var3, 10, 46, false))
+            else if(!mergeItemStack(var3, 26, 62, false))
             {
                 return null;
             }
