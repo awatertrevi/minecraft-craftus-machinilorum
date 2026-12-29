@@ -22,7 +22,7 @@ public class EntityBomb extends EntityThrowable
 	
 	private int fuse; 
 	
-	public static float explosionRadius;
+	public static float explosionRadius = 2.5F;
 	
 	
 	// Constructors, the first one adds data to the entity.
@@ -34,7 +34,6 @@ public class EntityBomb extends EntityThrowable
 		setSize(0.5F, 0.5F); 
 		yOffset = (height / -0.6F); 
 		fuse = 0; 
-		explosionRadius = 2.5F;
 	} 
 	
 	public EntityBomb(World world, EntityPlayer player) 

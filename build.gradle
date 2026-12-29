@@ -1,51 +1,42 @@
-buildscript {
-    repositories {
-        mavenCentral()
-        maven {
-            name = "forge"
-            url = "http://files.minecraftforge.net/maven"
-        }
-        maven {
-            name = "sonatype"
-            url = "https://oss.sonatype.org/content/repositories/snapshots/"
-        }
-    }
-    dependencies {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:1.2-SNAPSHOT'
+plugins {
+    id "java-library"
+    id "eclipse"
+    id "idea"
+    id "com.gtnewhorizons.retrofuturagradle" version "2.0.10"
+}
+
+group = "com.dalthow.machinilorum"
+version = "0.2.2.3" // Keep in sync with Reference.java and mcmod.info.
+
+base {
+    archivesName = "craftus-machinilorum"
+}
+
+java {
+    toolchain {
+        // Minecraft 1.7.10 runs on Java 8, Azul also ships it for Apple Silicon.
+        languageVersion = JavaLanguageVersion.of(8)
+        vendor = JvmVendorSpec.AZUL
     }
 }
 
-apply plugin: 'forge'
-
-version = "build-$System.env.BUILD_NUMBER"
-group= "com.dalthow.machinilorum" // http://maven.apache.org/guides/mini/guide-naming-conventions.html
-archivesBaseName = "craftus-machinilorum"
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+}
 
 minecraft {
-    version = "1.7.10-10.13.4.1492-1.7.10"
-    runDir = "eclipse"
+    mcVersion = "1.7.10"
+    username = "Developer"
+}
+
+// Render Player API is a core mod, these are not picked up from the class path by themselves.
+["runClient", "runServer"].each {
+    tasks.named(it) {
+        extraJvmArgs.add("-Dfml.coreMods.load=api.player.forge.RenderPlayerAPIPlugin")
+    }
 }
 
 dependencies {
-   compile fileTree(dir: 'lib', include: ['*.jar'])
-}
-
-processResources
-{
-    // this will ensure that this task is redone when the versions change.
-    inputs.property "version", project.version
-    inputs.property "mcversion", project.minecraft.version
-
-    // replace stuff in mcmod.info, nothing else
-    from(sourceSets.main.resources.srcDirs) {
-        include 'mcmod.info'
-
-        // replace version and mcversion
-        expand 'version':project.version, 'mcversion':project.minecraft.version
-    }
-
-    // copy everything else, thats not the mcmod.info
-    from(sourceSets.main.resources.srcDirs) {
-        exclude 'mcmod.info'
-    }
+    // Deobfuscated (dev) build of Render Player API, players need the regular one in their mods folder.
+    implementation fileTree(dir: "lib", include: ["*.jar"])
 }

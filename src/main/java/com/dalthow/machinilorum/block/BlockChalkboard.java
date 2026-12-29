@@ -8,6 +8,7 @@ import net.minecraft.block.ITileEntityProvider;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
@@ -150,7 +151,7 @@ public class BlockChalkboard extends Block implements ITileEntityProvider
 		
 		// Drawing a line on the chalk board.
 		
-		else if(player.getHeldItem().getItem() == Main.blockChalk.getItem(world, xPos, yPos, zPos))
+		else if(player.getHeldItem().getItem() == Item.getItemFromBlock(Main.blockChalk))
 		{
 			if(tile.startDefined == false)
 			{

@@ -97,7 +97,7 @@ public class TileEntityWoodCutter extends TileEntity
     			
     			if(tickToCut <= 0)
     			{
-					worldObj.playSoundAtEntity(worldObj.getClosestPlayer(xCoord, yCoord, zCoord, 25), "dig.wood", 1F, 1F);
+					worldObj.playSoundEffect(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D, "dig.wood", 1F, 1F);
 					worldObj.getBlock(xTarget, yTarget, zTarget).dropBlockAsItemWithChance(worldObj, xTarget, yTarget, zTarget, worldObj.getBlockMetadata(xTarget, yTarget, zTarget), 1, 1);
 					worldObj.setBlockToAir(xTarget, yTarget, zTarget);
 				
@@ -114,7 +114,7 @@ public class TileEntityWoodCutter extends TileEntity
     			
     			if(tickToCut == 35)
     			{
-    				worldObj.playSoundAtEntity(worldObj.getClosestPlayer(xCoord, yCoord, zCoord, 25), "minecart.base", 0.25F, 1F);
+    				worldObj.playSoundEffect(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D, "minecart.base", 0.25F, 1F);
     			}
     		}
     		
